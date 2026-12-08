@@ -4,7 +4,6 @@
  * completion signal emitted by whisper.cpp after inference ends.
  */
 const WHISPER_JS = new URL('../engines/whisper/whisper.js', self.location.href).href;
-const WHISPER_WORKER = new URL('../engines/whisper/libmain.worker.js', self.location.href).href;
 let engine = null;
 let instance = 0;
 let captured = [];
@@ -34,7 +33,7 @@ async function load(model) {
   self.Module = {
     print: output,
     printErr: output,
-    locateFile: (name) => name.endsWith('.worker.js') ? WHISPER_WORKER : new URL(name, WHISPER_JS).href,
+    locateFile: (name) => new URL(name, WHISPER_JS).href,
     onRuntimeInitialized: resolveReady,
     onAbort: (reason) => rejectReady(new Error(`موتور whisper.cpp متوقف شد: ${reason}`)),
   };

@@ -34,7 +34,6 @@ emcmake cmake -S /whisper -B /whisper/build-supersub-wasm \
 cmake --build /whisper/build-supersub-wasm --target libmain --parallel 2
 mkdir -p /output
 cp /whisper/build-supersub-wasm/bin/whisper.wasm/main.js /output/whisper.js
-cp /whisper/build-supersub-wasm/bin/libmain.worker.js /output/libmain.worker.js
 '@
 $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($containerScript))
 docker run --rm --mount "type=bind,source=$sourceMount,target=/whisper" --mount "type=bind,source=$adapterMount,target=/adapter" --mount "type=bind,source=$outputMount,target=/output" $Image bash -lc "echo $encoded | base64 -d | bash"

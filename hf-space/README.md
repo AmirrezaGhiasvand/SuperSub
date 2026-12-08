@@ -27,6 +27,6 @@ The recommended download combines [NAVA Q5 GGML](https://huggingface.co/Nimruz/N
 
 ## Current limitation
 
-The Persian aligner is available as a ready ONNX download. Build the whisper.cpp engine before deploying, using `engines/whisper/README.md`; generated engine files and model weights are not checked in. The build requires cross-origin isolation and carries substantial memory/performance limits for NAVA on phones. Alignment code and this end-to-end browser pipeline have not been validated in a real browser; see `MODEL-ASSETS.md` for build and acceptance details.
+The Persian aligner is available as a ready ONNX download. Build the whisper.cpp engine before deploying, using `engines/whisper/README.md`; the generated `engines/whisper/whisper.js` and model weights are not checked in. The build requires cross-origin isolation and carries substantial memory/performance limits for NAVA on phones. Alignment code and this end-to-end browser pipeline have not been validated in a real browser; see `MODEL-ASSETS.md` for build and acceptance details.
 
 No video or transcript is sent to a SuperSub server. Model files are fetched directly from Hugging Face only when requested and cached by the browser.

@@ -35,13 +35,11 @@ jobs:
             -DWHISPER_WASM_SINGLE_FILE=ON -DWHISPER_CURL=OFF -DWHISPER_SDL2=OFF
           cmake --build .tools/whisper.cpp/build-supersub-wasm --target libmain --parallel 2
           cp .tools/whisper.cpp/build-supersub-wasm/bin/whisper.wasm/main.js hf-space/engines/whisper/whisper.js
-          cp .tools/whisper.cpp/build-supersub-wasm/bin/libmain.worker.js hf-space/engines/whisper/libmain.worker.js
       - name: Upload browser engine artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: supersub-whisper-wasm
           path: |
             hf-space/engines/whisper/whisper.js
-            hf-space/engines/whisper/libmain.worker.js
           if-no-files-found: error
           retention-days: 7
