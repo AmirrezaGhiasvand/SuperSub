@@ -1,6 +1,6 @@
 # whisper.cpp browser engine
 
-The engine is built from upstream whisper.cpp **v1.9.6** (commit `96ec4d9823e9d0211944172da35f9f29134af990`) using the official `examples/whisper.wasm` Emscripten target. The build is pinned to Emscripten **3.1.58**. The resulting `whisper.js` is a generated artifact and is intentionally not committed; NAVA weights are never part of this source tree.
+The engine is built from upstream whisper.cpp **v1.9.6** (commit `96ec4d9823e9d0211944172da35f9f29134af990`) using the official `examples/whisper.wasm` Emscripten target. The build is pinned to Emscripten **3.1.58**. The generated `whisper.js` runtime is included in this repository; NAVA weights are never part of this source tree.
 
 ## Build on Windows
 
@@ -20,7 +20,7 @@ The engine is built from upstream whisper.cpp **v1.9.6** (commit `96ec4d9823e9d0
    .\hf-space\engines\whisper\build.ps1
    ```
 
-The repository workflow `Build SuperSub whisper.cpp browser engine` also builds `whisper.js` and publishes it as a seven-day downloadable Actions artifact. Emscripten 3.1.58 embeds its pthread worker in this file. After downloading the artifact, place `whisper.js` beside this README before publishing the Static Space.
+The repository workflow `Build SuperSub whisper.cpp browser engine` also builds `whisper.js` and publishes it as a seven-day downloadable Actions artifact. Emscripten 3.1.58 embeds its pthread worker in this file. The built file is already placed beside this README for Static Space deployment.
 
 The build downloads the pinned Emscripten image on first use and needs internet access. On Linux/macOS, follow the upstream Emscripten setup for version 3.1.58, then run `emcmake cmake` and build the `libmain` target with the same options shown in `build.ps1`. The build produces a single `whisper.js` file.
 
