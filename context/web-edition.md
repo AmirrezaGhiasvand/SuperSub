@@ -23,7 +23,7 @@ Updated 2026-12-08. This is a separate Hugging Face Static Space source at `hf-s
 
 ## Current implementation state
 
-The UI, local project storage, model manager, audio extraction path, ONNX adapter, CTC alignment code and a whisper.cpp worker adapter are present. The worker now targets the official whisper.cpp WASM example API, with a pinned NAVA no-timestamps patch and the required cross-origin isolation service worker. It has not been built or validated in a real browser. A ready Persian ONNX aligner is configured, but its publisher's timing checks used generated speech rather than real speech. NAVA is beyond the model size the upstream browser example calls comfortable, so mobile memory/performance need particular scrutiny.
+The UI, local project storage, model manager, audio extraction path, ONNX adapter, CTC alignment code, whisper.cpp worker adapter and compiled engine are present. The WASM artifact was built from pinned whisper.cpp v1.9.6/Emscripten 3.1.58 in GitHub Actions. The engine and full generation flow have not been validated in a real browser. A ready Persian ONNX aligner is configured, but its publisher's timing checks used generated speech rather than real speech. NAVA is beyond the model size the upstream browser example calls comfortable, so mobile memory/performance need particular scrutiny.
 
 The static Space README is `hf-space/README.md`. Publish the contents of `hf-space/` as a Hugging Face Static Space root, for example by creating a `git subtree split --prefix=hf-space` branch. Model weights stay in separate Hub model repositories and are not committed here.
 

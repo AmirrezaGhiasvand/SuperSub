@@ -20,7 +20,7 @@ NAVA's source Transformers weights do not currently include a browser-ready ONNX
 
 ## whisper.cpp browser engine
 
-Build the upstream whisper.cpp v1.9.6 browser target with the pinned instructions in [`engines/whisper/README.md`](engines/whisper/README.md). Its upstream build uses pthreads; `coi-serviceworker.js` enables cross-origin isolation for the static Space. The adapter patches the upstream example to use NAVA's required no-timestamps mode and emit transcript text for the Persian forced aligner. Emscripten 3.1.58 embeds its pthread worker in the generated `whisper.js`; copy this file into the Space deployment. The official browser example documents limits above small model size, so NAVA on phones remains an unverified high-memory case.
+The upstream whisper.cpp v1.9.6 browser target is compiled and included at `engines/whisper/whisper.js`. Rebuild it with the pinned instructions in [`engines/whisper/README.md`](engines/whisper/README.md). Its upstream build uses pthreads; `coi-serviceworker.js` enables cross-origin isolation for the static Space. The adapter patches the upstream example to use NAVA's required no-timestamps mode and emit transcript text for the Persian forced aligner. Emscripten 3.1.58 embeds its pthread worker in the generated file. The official browser example documents limits above small model size, so NAVA on phones remains an unverified high-memory case.
 
 The application detects WebGPU, but only uses it for GGML if `engines/whisper-webgpu/` is populated by a tested browser-compatible build. Otherwise it reports CPU/WASM. Do not label GGML GPU-accelerated just because `navigator.gpu` exists.
 
