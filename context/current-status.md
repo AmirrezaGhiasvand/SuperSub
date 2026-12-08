@@ -1,5 +1,11 @@
 # Current status
 
+## Separate Hugging Face browser edition (in progress)
+
+As of 2026-12-08, the Persian RTL mobile-first app shell is present in `hf-space/`, alongside rather than replacing the local app. It has a browser model manager for NAVA GGML/ONNX imports, video preview, subtitle-only local project history, cue editing and SRT export. The browser pipeline source includes Transformers.js ONNX fallback logic, a configured Parseh Persian CTC aligner, local FFmpeg audio extraction, a whisper.cpp adapter patched for NAVA no-timestamps mode, and a cross-origin isolation service worker.
+
+This edition is **not release-ready**: the pinned whisper.cpp WASM build adapter is prepared, but the compiled runtime artifact has not been generated. This environment could not fetch the Emscripten compiler image (Docker Hub returned HTTP 403). There is also no browser inference/UI or real-speech alignment acceptance run. The available aligner publisher reports high peak memory use and no real-speech accuracy claim. See [browser edition context](web-edition.md) and [model asset steps](../hf-space/MODEL-ASSETS.md).
+
 Updated 2026-11-16. Current code is on main; this snapshot replaces historical implementation notes.
 
 ## Implemented

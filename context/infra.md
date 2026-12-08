@@ -6,6 +6,10 @@ Resident lifecycle: GET /api/models/status; POST /api/models/load accepts model 
 
 Media v2 conversion uses aresample=async=1:first_pts=0 for both preview/extracted PCM to preserve delayed audio. preview-v2.mp4 avoids reusing old conversion caches. Frontend rebuilds a native VTTCue track from saved cues for normal/fullscreen captions; CSS locks player frame to 16:9 with object-fit containment. Timeline cue selection opens an autosaved inspector. Global shifts mutate the same saved cues exported as SRT, clamping backward movement uniformly at zero.
 
+## Browser edition (separate Hugging Face Static Space)
+
+`hf-space/` is a static Persian RTL app; the browser extracts audio locally, fetches optional model weights directly from Hugging Face, and stores model cache plus subtitle-only projects in Cache Storage/IndexedDB. Its recommended weights are NAVA Q5 GGML for ASR and `parseh/aligner-fa` int8 ONNX for CTC word timing. The whisper.cpp worker targets a pinned Emscripten build at `hf-space/engines/whisper/whisper.js`; the generated JS/worker files are not committed. A COI service worker enables upstream pthread WASM. The upstream browser example warns that models above small have unsatisfactory memory/performance; NAVA is substantially larger, so test before claiming device support. See `context/web-edition.md` and `hf-space/MODEL-ASSETS.md`.
+
 FastAPI/uvicorn serves static HTML/JS on loopback port 8765. setup.ps1 installs requirements.txt into .venv without model downloads. start.ps1 checks imports and opens the browser. requirements-lock.txt is the captured original Windows environment, not the installation input.
 
 Frontend: web/index.html, web/app.js, web/timeline.mjs. Timeline and subtitle export use the same cue data. Autosave requests serialize and flush before project navigation/export. Settings/panel preferences persist in the browser.

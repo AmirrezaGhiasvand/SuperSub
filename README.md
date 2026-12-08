@@ -2,6 +2,10 @@
 
 Local video-to-SRT subtitle studio with an English interface, Persian subtitles, a timeline editor, light/dark themes and saved projects. Media and inference stay on your PC.
 
+## Browser edition
+
+The separate Persian-first, RTL web edition for Hugging Face Static Spaces is being built in [hf-space](hf-space/README.md). It keeps video processing in the browser, saves subtitle data only on the device, and supports ONNX/GGML model paths. It does not replace the Windows-local application. A ready Persian ONNX aligner is configured, but the GGML browser engine is not built and real-speech alignment accuracy is not validated. See [the web design](hf-space/DESIGN.md) and [browser model asset requirements](hf-space/MODEL-ASSETS.md) before deploying; this edition is not ready for public inference yet.
+
 ## Set up on a new Windows PC
 
 1. Install **64-bit Python 3.11 or newer** from [python.org](https://www.python.org/downloads/windows/), enabling **Add Python to PATH**. Python 3.14 is the version tested on the development PC.

@@ -1,6 +1,6 @@
 # SuperSub project context
 
-These documents describe the current implementation as of 2026-11-15. Start with setup and status; the original plan is not a statement of shipped functionality.
+These documents describe the current implementation and its in-progress browser edition. Start with setup and status; the original plan is not a statement of shipped functionality.
 
 - [Setup and handoff](setup.md): new-PC installation, model selection, updates and troubleshooting.
 - [Current status](current-status.md): implemented behavior, validation and remaining work.
@@ -10,3 +10,4 @@ These documents describe the current implementation as of 2026-11-15. Start with
 - [Decisions](decisions.md): implementation choices and tradeoffs.
 - [Model evaluation](model-evaluation.md): model compatibility and evaluation limits.
 - [Testing](testing.md): automated checks and manual acceptance scenarios.
+- [Browser edition](web-edition.md): Persian RTL Hugging Face app scope, runtime design and current blockers.

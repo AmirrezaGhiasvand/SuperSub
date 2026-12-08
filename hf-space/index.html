@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="ساخت زیرنویس فارسی، خصوصی و مستقیم در مرورگر شما">
+  <title>سوپِرساب — زیرنویس فارسی</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="سوپِرساب، صفحهٔ اصلی">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-name">سوپِرساب</span>
+    </a>
+    <div class="topbar-actions">
+      <span id="device-status" class="device-status" role="status"><i></i> در حال بررسی دستگاه</span>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
+      <button class="icon-button mobile-only" id="history-open" type="button" aria-label="پروژه‌های من" title="پروژه‌های من">▤</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="welcome" id="welcome-view">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="signal-dot"></span> روی دستگاه شما پردازش می‌شود</p>
+        <h1>حرف‌ها را<br><span>زیرنویس کنید.</span></h1>
+        <p class="intro">ویدیو را انتخاب کنید. سوپِرساب با مدل فارسی نوا، زیرنویس زمان‌بندی‌شده می‌سازد؛ فایل و صدا از دستگاه شما بیرون نمی‌روند.</p>
+        <div class="privacy-line"><span aria-hidden="true">⌁</span> ویدیو فقط هنگام کار در حافظهٔ مرورگر است</div>
+      </div>
+      <label class="drop-zone" id="drop-zone" for="video-input">
+        <input id="video-input" type="file" accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a,.aac" hidden>
+        <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg></span>
+        <strong>انتخاب ویدیو</strong>
+        <span>یا فایل را اینجا رها کنید</span>
+        <small>ویدیو یا فایل صوتی · پردازش محلی</small>
+      </label>
+      <button class="text-action" id="models-open" type="button">تنظیم مدل‌های گفتار و هم‌ترازی</button>
+    </section>
+
+    <section class="editor-view" id="editor-view" hidden>
+      <div class="editor-heading">
+        <div class="project-heading">
+          <button class="back-button" id="new-project" type="button" aria-label="پروژهٔ تازه">‹</button>
+          <div><span class="eyebrow">پروژهٔ فعلی</span><h1 id="project-name">پروژهٔ تازه</h1></div>
+        </div>
+        <button class="outline-button" id="models-open-editor" type="button">مدل‌ها</button>
+      </div>
+
+      <div class="studio-grid">
+        <section class="preview-column" aria-label="پیش‌نمایش ویدیو">
+          <div class="video-frame" id="video-frame">
+            <div class="video-placeholder" id="video-placeholder">برای پیش‌نمایش، ویدیو را انتخاب کنید</div>
+            <video id="video-player" controls playsinline preload="metadata"></video>
+            <div class="caption-overlay" id="caption-overlay" aria-live="off"></div>
+            <button class="expand-video" id="expand-video" type="button" aria-label="نمایش تمام‌صفحه">⛶</button>
+          </div>
+          <div class="clip-meta"><span id="clip-name">بدون فایل</span><button class="text-action small" id="replace-video" type="button">تعویض ویدیو</button></div>
+          <div class="timeline-wrap">
+            <div class="timeline-heading"><strong>زیرنویس‌ها</strong><span id="cue-count">۰ جمله</span><button class="text-action small" id="timeline-toggle" type="button" aria-expanded="true">جمع‌کردن</button></div>
+            <div class="timeline" id="timeline" tabindex="0" aria-label="فهرست زیرنویس‌ها"></div>
+          </div>
+        </section>
+
+        <aside class="edit-column">
+          <div class="empty-editor" id="empty-editor">
+            <span class="empty-icon" aria-hidden="true">Aa</span>
+            <strong>آمادهٔ شروع</strong>
+            <p>برای ساخت زیرنویس، دکمهٔ پایین را بزنید.</p>
+          </div>
+          <div class="caption-editor" id="caption-editor" hidden>
+            <div class="editor-label"><span class="eyebrow">ویرایش جمله</span><span id="cue-position">—</span></div>
+            <textarea id="cue-text" dir="auto" rows="4" aria-label="متن زیرنویس"></textarea>
+            <div class="time-fields">
+              <label>شروع <input id="cue-start" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <label>پایان <input id="cue-end" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+            <div class="editor-controls"><button id="cue-prev" type="button" aria-label="جملهٔ قبلی">→ قبلی</button><button id="cue-play" type="button">پخش جمله</button><button id="cue-next" type="button" aria-label="جملهٔ بعدی">بعدی ←</button></div>
+            <button class="delete-cue" id="cue-delete" type="button">حذف جمله</button>
+          </div>
+          <div class="editor-footer"><span id="save-state" role="status">زیرنویسی ذخیره نشده</span><button class="text-action small" id="project-delete" type="button" hidden>حذف پروژه</button></div>
+        </aside>
+      </div>
+
+      <div class="bottom-bar">
+        <button class="secondary-button" id="download-srt" type="button" disabled>دریافت SRT</button>
+        <button class="generate-button" id="generate" type="button" disabled><span class="button-icon" aria-hidden="true">✳</span> ساخت زیرنویس</button>
+      </div>
+      <input id="replace-input" type="file" accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a,.aac" hidden>
+    </section>
+
+    <section class="history-view" id="history-view" hidden>
+      <div class="editor-heading"><div class="project-heading"><button class="back-button" id="history-back" type="button" aria-label="بازگشت">‹</button><div><span class="eyebrow">روی همین دستگاه</span><h1>پروژه‌های من</h1></div></div><button class="outline-button" id="history-new" type="button">پروژهٔ تازه</button></div>
+      <div class="history-list" id="history-list"></div>
+    </section>
+  </main>
+
+  <dialog class="sheet" id="model-sheet" aria-labelledby="model-title">
+    <form method="dialog"><button class="sheet-close" aria-label="بستن">×</button></form>
+    <div class="sheet-content">
+      <p class="eyebrow">مدیریت مدل‌ها</p><h2 id="model-title">مدل‌های گفتار</h2>
+      <p class="sheet-intro">مدل‌ها فقط با انتخاب شما دریافت و روی همین دستگاه ذخیره می‌شوند.</p>
+      <div class="model-card recommended-card">
+        <div class="model-card-top"><span class="model-badge">پیشنهادی</span><span class="model-size">حدود ۸۸۶ مگابایت</span></div>
+        <h3>نوا · فارسی</h3><p>مدل گفتار GGML به‌همراه هم‌تراز فارسی ONNX برای زمان‌بندی واژه‌ها. اجرای مدل بزرگ روی گوشی ممکن است حافظهٔ زیادی بخواهد.</p>
+        <button class="solid-button" id="install-nava" type="button">دریافت مدل‌های پیشنهادی</button>
+        <div class="download-progress" id="model-progress" hidden><progress max="100" value="0"></progress><span id="model-progress-label">۰٪</span></div>
+      </div>
+      <div class="model-divider"><span>یا مدل دانلودشدهٔ خودتان را انتخاب کنید</span></div>
+      <label class="file-choice" for="ggml-input"><span>انتخاب فایل GGML</span><small>یک فایل مدل whisper.cpp</small><input id="ggml-input" type="file" accept=".bin,.ggml,.gguf" hidden></label>
+      <label class="field-label" for="onnx-role">نوع مدل ONNX</label>
+      <select class="role-select" id="onnx-role"><option value="asr">مدل گفتار Whisper</option><option value="aligner">مدل هم‌ترازی فارسی</option></select>
+      <label class="file-choice" for="onnx-input"><span>انتخاب پوشهٔ مدل ONNX</span><small>پوشهٔ کامل مدل Whisper یا هم‌ترازی</small><input id="onnx-input" type="file" webkitdirectory directory multiple hidden></label>
+      <div class="active-model" id="active-model" role="status">مدلی بارگذاری نشده است</div>
+      <div class="model-list" id="model-list" aria-label="مدل‌های ذخیره‌شده"></div>
+      <div class="aligner-note"><strong>هم‌ترازی فارسی</strong><p>برای زمان‌بندی واژه‌ها، مدل ONNX هم‌ترازی فارسی لازم است. نتیجه به کیفیت متن و صدا بستگی دارد. <span id="aligner-state">هنوز تنظیم نشده</span></p><button class="text-action small" id="aligner-help" type="button">راهنمای مدل هم‌ترازی</button></div>
+      <div class="model-preferences">
+        <label class="field-label" for="video-language">زبان گفتار</label>
+        <select class="role-select" id="video-language"><option value="fa">فارسی</option><option value="auto">تشخیص خودکار</option><option value="en">انگلیسی</option><option value="ar">عربی</option><option value="tr">ترکی</option></select>
+        <label class="toggle-line"><input id="automatic-cues" type="checkbox" checked><span>تقسیم خودکار بر اساس مکث‌ها</span></label>
+        <div class="preference-grid"><label>مکث (ثانیه)<input id="pause-threshold" type="number" min="0.1" max="2" step="0.05" value="0.45" inputmode="decimal"></label><label>حداکثر واژه<input id="word-limit" type="number" min="1" max="30" value="8" inputmode="numeric"></label></div>
+      </div>
+      <details class="privacy-details"><summary>پردازش و حریم خصوصی</summary><p>ویدیو و صدا از مرورگر خارج نمی‌شوند. فایل ویدیو پس از بستن صفحه نگه‌داری نمی‌شود. پروژه‌ها فقط متن و زمان زیرنویس را ذخیره می‌کنند. مدل پس از دریافت در حافظهٔ مرورگر می‌ماند و هر زمان می‌توانید آن را پاک کنید.</p><button class="text-action small" id="clear-models" type="button">پاک‌کردن مدل‌های ذخیره‌شده</button></details>
+    </div>
+  </dialog>
+
+  <dialog class="sheet progress-sheet" id="generation-sheet" aria-labelledby="generation-title">
+    <div class="sheet-content"><p class="eyebrow">پردازش روی دستگاه</p><h2 id="generation-title">در حال ساخت زیرنویس</h2><p id="generation-phase" aria-live="polite">آماده‌سازی صدا…</p><progress id="generation-progress" max="100" value="0"></progress><div class="progress-meta"><span id="generation-percent">۰٪</span><span id="generation-engine">—</span></div><button class="outline-button full-width" id="cancel-generation" type="button">لغو</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./coi-serviceworker.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

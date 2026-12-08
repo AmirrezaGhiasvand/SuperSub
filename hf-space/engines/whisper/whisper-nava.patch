@@ -1,0 +1,28 @@
+diff --git a/examples/whisper.wasm/emscripten.cpp b/examples/whisper.wasm/emscripten.cpp
+index 03bf413..66b94c0 100644
+--- a/examples/whisper.wasm/emscripten.cpp
++++ b/examples/whisper.wasm/emscripten.cpp
+@@ -69,10 +69,11 @@ EMSCRIPTEN_BINDINGS(whisper) {
+ 
+         params.print_realtime   = true;
+         params.print_progress   = false;
+-        params.print_timestamps = true;
++        params.no_timestamps    = true;
++        params.print_timestamps = false;
+         params.print_special    = false;
+         params.translate        = translate;
+-        params.language         = is_multilingual ? strdup(lang.c_str()) : "en";
++        params.language         = is_multilingual ? (lang == "auto" ? nullptr : strdup(lang.c_str())) : "en";
+         params.n_threads        = std::min(nthreads, std::min(16, mpow2(std::thread::hardware_concurrency())));
+         params.offset_ms        = 0;
+ 
+@@ -106,6 +107,9 @@ EMSCRIPTEN_BINDINGS(whisper) {
+             g_worker = std::thread([index, params, pcmf32 = std::move(pcmf32), is_multilingual]() {
+                 whisper_reset_timings(g_contexts[index]);
+                 whisper_full(g_contexts[index], params, pcmf32.data(), pcmf32.size());
++                for (int i = 0; i < whisper_full_n_segments(g_contexts[index]); ++i) {
++                    printf("supersub_text:%s\n", whisper_full_get_segment_text(g_contexts[index], i));
++                }
+                 whisper_print_timings(g_contexts[index]);
+                 if (is_multilingual) {
+                     free((void*)params.language);

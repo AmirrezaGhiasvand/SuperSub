@@ -1,0 +1,11 @@
+{
+  "name": "سوپِرساب",
+  "short_name": "سوپِرساب",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": []
+}
